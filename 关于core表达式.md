@@ -6,3 +6,11 @@
 需要注意下要把core表达式写标准<br>
 1： 不可以是 `0 0/5 * * * ? *` 多了空格  因为他构造方法内部会有一个validate  按空格分解完之后成为一个数组 数组长度必须等于6<br>
 2： 不可以是  `0 /5 * * * ?*` 构造方法的validate会通过了 但是会在doParse(fields)方法内set时分秒周月年信息的时候 "/5"识别不了<br>
+
+
+然后reminder的发送规律<br>
+1：schedule.scorecard.emails.send这个是triggerTime<br>
+2：现在的时间（系统的pst） - request_date_utc = 差了几个小时<br>
+3：(差了几个小时 % remiderhour) * 60 <= triggerTime<br>
+
+所以如果triggerTime你设置的是5分钟发一次 reminder hour是24小时。可以把request_date_utc 调成现在时间的前一天
