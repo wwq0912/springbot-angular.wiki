@@ -1,8 +1,15 @@
 如果是五分钟执行一次
 `0 0/5 * * * ? *` <br>
 `0 0/5 * * * ?` <br>
-这两种都是对的。但是如果用到CronSequenceGenerator类去解析的话。一定要用第二种
+这两种都是对的。但是如果用到CronSequenceGenerator类去解析的话。一定要用第二种<br>
+因为源码上说<br>
+`The pattern is a list of six single space-separated fields: representing second, minute, hour, day, month, weekday. Month and weekday names can be given as the first three letters of the English names.`
 <br>
+
+<br>
+<br>
+<br>
+
 **例子**：<br>
 `final CronSequenceGenerator generator = new CronSequenceGenerator(cronSchedule);`<br>
 1： 不可以是 `0 0/5 * * * ? *` 多了空格  因为他构造方法内部会有一个validate  按空格分解完之后成为一个数组 数组长度必须等于6<br>
