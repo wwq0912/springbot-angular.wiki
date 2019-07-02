@@ -9,7 +9,7 @@
 
 
 然后reminder的发送规律<br>
-1：schedule.scorecard.emails.send这个是triggerTime<br>
+1：在settings表钟的scorecard.send 这个是triggerTime<br>
 2：现在的时间（系统的pst） - request_date_utc = 差了几个小时<br>
 3：(差了几个小时 % remiderhour) * 60 <= triggerTime<br>
 
