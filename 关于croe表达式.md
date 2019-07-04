@@ -18,7 +18,7 @@
 
 然后reminder的发送规律<br>
 1：在settings表钟的scorecard.send 这个是triggerTime<br>
-2：现在的时间（系统的pst） - request_date_utc = 差了几个小时<br>
+2：select (Now() - CAST(REQUEST_DATE_UTC AS SIGNED))/3600000 ----- 差了几个小时（会是小数）<br> 
 3：(差了几个小时 % remiderhour) * 60 <= triggerTime<br>
 
-所以如果triggerTime你设置的是5分钟发一次 reminder hour是24小时。可以把request_date_utc 调成现在时间的前一天
+`select ((Now()- CAST(REQUEST_DATE_UTC AS SIGNED))/3600000 % (remiderhour))* 60 <= triggerTime`
