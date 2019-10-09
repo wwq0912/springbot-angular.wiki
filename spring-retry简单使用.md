@@ -33,7 +33,7 @@ public class RemoteService {
      */
     @Retryable(value= {BusinessException.class},maxAttempts = 3,backoff = @Backoff(delay = 5000l,multiplier = 2))
     public void call() throws Exception {
-        logger.info("do something...");
+        logger.info(LocalDateTime.now() + " do something...");
         throw new BusinessException("RPC调用异常");
     }
     @Recover
@@ -61,4 +61,17 @@ public class TestController {
         remoteService.call();  ---如果是这个样不是异步的 只有等重试完成后才返回结果
         return String.valueOf("11");
     }
+```
+
+
+
+实际测试如果maxAttempts = 3, backoff = @Backoff(delay = 4000, multiplier = 3)  输出的log信息为
+```
+INFO http-nio-8888-exec-1 2019-10-09 12:32:40  - 2019-10-09T12:32:40.849 do something...
+INFO http-nio-8888-exec-1 2019-10-09 12:32:44  - 2019-10-09T12:32:44.849 do something...
+INFO http-nio-8888-exec-1 2019-10-09 12:32:56  - 2019-10-09T12:32:56.849 do something...
+INFO http-nio-8888-exec-1 2019-10-09 12:32:56  - RPC调用异常
+
+重试最高次数为3次 从第一次调用就算所以时间间隔为 4s，12s(4*3)
+
 ```
