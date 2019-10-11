@@ -1,14 +1,14 @@
-正向代理： 服务端不知道真正的请求来自于哪里 
+**正向代理**： 服务端不知道真正的请求来自于哪里         
 Eg: VPN  
 用户访问外网时，先进入VPN的服务器。 VPN向真正的服务器发请求。          
 
-反向代理： 用户不知道自己的请求究竟被发送到哪个具体的机器          
+**反向代理**： 用户不知道自己的请求究竟被发送到哪个具体的机器          
 Eg: Ngnix         
 用户访问了一个公网IP，服务器接收后自己内部转发到不同的机器      
 
 
 
-Ngnix   
+**Ngnix**  
 nginx支持配置反向代理，通过反向代理实现网站的负载均衡。
 
 * 如何获取用户的真实IP呢？
@@ -17,9 +17,7 @@ Nginx配置：
 
 ```
 location / {
-
 proxy_pass http://localhost;
-
 proxy_set_header Host $host;
 proxy_set_header X-Real-IP $remote_addr;
 proxy_set_header REMOTE-HOST $remote_addr;
